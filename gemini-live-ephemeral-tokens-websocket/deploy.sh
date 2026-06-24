@@ -19,7 +19,7 @@ log()  { echo -e "${GREEN}[DEPLOY]${NC} $*"; }
 warn() { echo -e "${YELLOW}[WARN]${NC}  $*"; }
 err()  { echo -e "${RED}[ERROR]${NC} $*" >&2; exit 1; }
 
-SERVICE_NAME="${SERVICE_NAME:-gemini-voice}"
+SERVICE_NAME="${SERVICE_NAME:-ikigai-voice}"
 REGION="${REGION:-europe-west3}"
 
 # --- validate prerequisites ---
