@@ -28,6 +28,7 @@ command -v docker  >/dev/null 2>&1 || err "docker not found"
 
 : "${GCP_PROJECT:?Set GCP_PROJECT environment variable}"
 : "${GEMINI_API_KEY:?Set GEMINI_API_KEY environment variable}"
+: "${SITE_PASSWORD:?Set SITE_PASSWORD environment variable}"
 
 IMAGE="${REGION}-docker.pkg.dev/${GCP_PROJECT}/${SERVICE_NAME}/${SERVICE_NAME}"
 
@@ -65,7 +66,7 @@ gcloud run deploy "${SERVICE_NAME}" \
   --project="${GCP_PROJECT}" \
   --platform=managed \
   --allow-unauthenticated \
-  --set-env-vars="GEMINI_API_KEY=${GEMINI_API_KEY}" \
+  --set-env-vars="GEMINI_API_KEY=${GEMINI_API_KEY},SITE_PASSWORD=${SITE_PASSWORD:-},SESSION_SECRET=${SESSION_SECRET:-}" \
   --memory=512Mi \
   --cpu=1 \
   --max-instances=3 \
