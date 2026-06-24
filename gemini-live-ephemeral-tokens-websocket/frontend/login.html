@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Gemini Voice</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #111;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .login-box {
+      text-align: center;
+      width: 320px;
+    }
+
+    .login-box h1 {
+      font-size: 20px;
+      margin-bottom: 30px;
+      color: #888;
+      font-weight: 400;
+    }
+
+    .login-box input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #333;
+      border-radius: 10px;
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.3s;
+      margin-bottom: 16px;
+      -webkit-text-security: disc;
+    }
+
+    .login-box input:focus {
+      border-color: #4285f4;
+    }
+
+    .login-box button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #4285f4;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .login-box button:hover {
+      background: #3367d6;
+    }
+
+    .error {
+      color: #e74c3c;
+      margin-bottom: 16px;
+      min-height: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-box">
+    <h1>Enter password to continue</h1>
+    <div class="error" id="error"></div>
+    <form id="loginForm">
+      <input type="password" id="password" placeholder="Password" autofocus />
+      <button type="submit">Enter</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const password = document.getElementById("password").value;
+      const errorEl = document.getElementById("error");
+
+      try {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password }),
+        });
+
+        if (res.ok) {
+          window.location.href = "/";
+        } else {
+          errorEl.textContent = "Wrong password";
+          document.getElementById("password").value = "";
+          document.getElementById("password").focus();
+        }
+      } catch {
+        errorEl.textContent = "Connection error";
+      }
+    });
+  </script>
+</body>
+
+</html>
