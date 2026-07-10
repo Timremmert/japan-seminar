@@ -31,7 +31,7 @@ class FaceController {
 
   stop() {
     this.isTalking = false;
-    this.mouth.style.height = "8px";
+    this.mouth.style.transform = "scaleY(1)";
     if (this.blinkTimer) {
       clearTimeout(this.blinkTimer);
       this.blinkTimer = null;
@@ -54,13 +54,10 @@ class FaceController {
         const avg = sum / this.dataArray.length;
         const normalized = Math.min(avg / 80, 1);
 
-        const minH = 4;
-        const maxH = 50;
-        const h = minH + normalized * (maxH - minH);
-        const w = 30 + normalized * 20;
-        this.mouth.style.height = h + "px";
-        this.mouth.style.width = w + "px";
-        this.mouth.style.borderRadius = (h / 2) + "px";
+        const minScale = 0.4;
+        const maxScale = 1.8;
+        const scale = minScale + normalized * (maxScale - minScale);
+        this.mouth.style.transform = `scaleY(${scale})`;
       }
       this.rafId = requestAnimationFrame(animate);
     };

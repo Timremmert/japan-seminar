@@ -21,8 +21,8 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #1b1b1b;
-      color: #fff;
+      background: #fff;
+      color: #222;
       display: flex;
       flex-direction: column;
       height: 100dvh;
@@ -30,11 +30,11 @@
     }
 
     body.listening {
-      background: #0a2a1a;
+      background: #e8f5e9;
     }
 
     body.speaking {
-      background: #1a1a3a;
+      background: #e8eaf6;
     }
 
     .main-area {
@@ -46,43 +46,35 @@
     }
 
     .face {
-      width: min(55vw, 200px);
-      height: min(55vw, 200px);
-      background: #000;
-      border-radius: 50%;
-      border: 8px solid #444;
+      width: min(70vw, 280px);
+      height: min(70vw, 280px);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
     }
 
-    .eyes {
-      display: flex;
-      gap: min(18vw, 40px);
-      margin-bottom: min(10vw, 24px);
+    .face svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
-    .eye {
-      width: min(14vw, 32px);
-      height: min(14vw, 32px);
-      background: #fff;
-      border-radius: 50%;
-      transition: transform 0.08s ease;
+    #eyeLeft,
+    #eyeRight {
+      transform-box: fill-box;
       transform-origin: center;
+      transition: transform 0.09s ease;
     }
 
-    .eye.blink {
-      transform: scaleY(0.15);
+    #eyeLeft.blink,
+    #eyeRight.blink {
+      transform: scaleY(0.1);
     }
 
-    .mouth {
-      width: min(18vw, 40px);
-      height: 8px;
-      background: #fff;
-      border-radius: 4px;
-      transition: height 0.08s ease-out, width 0.08s ease-out;
+    #mouth {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.07s ease-out;
     }
 
     .bottom {
@@ -168,11 +160,19 @@
 <body>
   <div class="main-area">
     <div class="face" id="face">
-      <div class="eyes">
-        <div class="eye" id="eyeLeft"></div>
-        <div class="eye" id="eyeRight"></div>
-      </div>
-      <div class="mouth" id="mouth"></div>
+      <svg viewBox="-10 0 188 188" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M30 64.5C30 71.9396 34.1662 78.4061 40.2928 81.6938C38.8067 86.0226 38 90.6671 38 95.5C38 118.972 57.0279 138 80.5 138H88.5C111.972 138 131 118.972 131 95.5C131 90.2963 130.065 85.3109 128.353 80.703C133.568 77.2031 137 71.2523 137 64.5C137 53.7304 128.27 45 117.5 45C110.282 45 103.98 48.9214 100.609 54.7499C96.7713 53.6113 92.707 53 88.5 53H80.5C75.6671 53 71.0226 53.8067 66.6938 55.2928C63.4061 49.1662 56.9396 45 49.5 45C38.7304 45 30 53.7304 30 64.5Z" fill="#CA926A"/>
+        <path d="M38.6846 68.5992C34.773 64.2988 34.9761 57.6713 39.1437 53.6185C43.3695 49.5091 50.1125 49.5561 54.2805 53.7242L59.533 58.9766C60.1395 59.5831 60.0462 60.5908 59.3496 61.0913C54.0015 64.9339 50.298 68.6043 46.1716 74.2593C45.6372 74.9918 44.5625 75.0613 43.9524 74.3905L38.6846 68.5992Z" fill="#ECC79F"/>
+        <path d="M128.082 67.9714C131.994 63.671 131.791 57.0435 127.623 52.9907C123.397 48.8813 116.654 48.9284 112.486 53.0964L107.234 58.3488C106.627 58.9553 106.72 59.963 107.417 60.4635C112.765 64.3061 116.469 67.9765 120.595 73.6315C121.129 74.364 122.204 74.4335 122.814 73.7627L128.082 67.9714Z" fill="#ECC79F"/>
+        <ellipse cx="84.5" cy="109" rx="24.5" ry="19" fill="#ECC79F"/>
+        <ellipse cx="84.9" cy="101.95" rx="8.1" ry="4.95" fill="#3A211F"/>
+        <circle cx="79.95" cy="100.15" r="1.35" fill="white"/>
+        <path id="mouth" d="M75 110.95C79.5 115 89.5 115 94 110.95" stroke="#3A211F" stroke-width="2.7" stroke-linecap="round"/>
+        <circle id="eyeLeft" cx="63" cy="91" r="4" fill="#3A211F"/>
+        <circle id="eyeRight" cx="107" cy="91" r="4" fill="#3A211F"/>
+        <circle cx="53" cy="105" r="5" fill="#FFCEB9"/>
+        <circle cx="116" cy="105" r="5" fill="#FFCEB9"/>
+      </svg>
     </div>
   </div>
 
