@@ -38,6 +38,9 @@ open http://localhost:8000
 ├── server.py        # Token provisioning + HTTP server
 ├── .env             # API key configuration
 ├── requirements.txt # Python dependencies
+├── deploy.sh        # Deploy to Google Cloud Run
+├── destroy.sh       # Tear down Cloud Run resources
+├── Dockerfile       # Container image definition
 └── frontend/
     ├── index.html    # UI
     ├── geminilive.js # Gemini API client (direct connection)
@@ -96,6 +99,43 @@ class MyTool extends FunctionCallDefinition {
 - **Voice**: Puck, Charon, Kore, Fenrir, Aoede, Leda
 - **Response**: Audio, text, or both
 - **Tools**: Custom functions or Google Search grounding
+
+## Deploy to Cloud Run
+
+Deploy the app to Google Cloud Run with a single script:
+
+```bash
+# Prerequisites: gcloud CLI, docker, and a GCP project
+export GCP_PROJECT=your-project-id
+export GEMINI_API_KEY=your_api_key
+export SITE_PASSWORD=your_site_password  # optional, for basic auth
+export SESSION_SECRET=your_secret        # optional, for session cookies
+
+./deploy.sh
+```
+
+The script:
+1. Creates an Artifact Registry repository (if it doesn't exist)
+2. Builds and pushes a Docker image
+3. Deploys to Cloud Run with env vars configured
+
+Customize via environment variables:
+
+| Variable | Default | Description |
+|---|---|---|
+| `SERVICE_NAME` | `ikigai-voice` | Cloud Run service / Artifact Registry repo name |
+| `REGION` | `europe-west3` | GCP region |
+
+### Destroy
+
+Tear down the Cloud Run service and clean up resources:
+
+```bash
+export GCP_PROJECT=your-project-id
+./destroy.sh
+```
+
+The script deletes the Cloud Run service and container images, then prompts whether to delete the Artifact Registry repository as well.
 
 ## Security & Architecture
 
